@@ -1,0 +1,797 @@
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background-color: #f0f4f8;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* === HERO SECTION === */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #004aad, #0073e6);
+  color: white;
+  border-bottom-left-radius: 50% 10%;
+  border-bottom-right-radius: 50% 10%;
+}
+
+.hero .logo-img {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+.hero button {
+  padding: 12px 30px;
+  background: white;
+  color: #004aad;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero button:hover {
+  background: #e6e6e6;
+}
+
+/* === FEATURES SECTION === */
+.features {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 30px;
+  margin-bottom: 50px;
+  color: #004aad;
+}
+
+.feature-box {
+  display: inline-block;
+  width: 260px;
+  min-height: 160px;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.feature-box h3 {
+  color: #0073e6;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+/* === AUTH PAGES (LOGIN & SIGNUP) === */
+.auth-bg {
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-container {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  width: 340px;
+}
+
+.form-container h2 {
+  margin-bottom: 25px;
+  color: #004aad;
+  font-size: 22px;
+  text-align: center;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-container input:focus {
+  border-color: #0073e6;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background: #004aad;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form-container button:hover {
+  background: #00347a;
+}
+
+.switch {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #004aad;
+  text-decoration: none;
+}
+/* Right-side navigation */
+.dashboard-header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-header nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  background: #0055aa;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  transition: background 0.3s;
+}
+
+.dashboard-header nav ul li a:hover {
+  background: #0077dd;
+}
+/* === DASHBOARD === */
+.dashboard {
+  padding: 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #004aad;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+.bank-brand {
+  display: flex;
+  align-items: center;
+}
+
+.bank-brand img {
+  width: 45px;
+  height: 45px;
+  margin-right: 10px;
+}
+
+.user-info {
+  text-align: center;
+  font-size: 14px;
+}
+
+.logout-box button {
+  padding: 8px 14px;
+  background: white;
+  color: #004aad;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-box button:hover {
+  background: #e6e6e6;
+}
+
+.summary {
+  margin-top: 25px;
+  padding: 20px;
+}
+
+.summary h2 {
+  margin-bottom: 15px;
+  color: #004aad;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Card container uses flexbox for layout */
+.card-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Each card style */
+.card {
+  flex: 1;
+  min-width: 150px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-size: 1rem;
+  color: #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Make the value stand out */
+.card span {
+  font-weight: bold;
+  color: #004aad;
+  margin-left: 8px;
+}
+
+
+.cards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.cards div {
+  flex: 1;
+  min-width: 150px;
+  padding: 18px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+  font-weight: 500;
+}
+/* === DASHBOARD FEATURES STYLE === */
+
+/* General section card style */
+section {
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+section h2 {
+  margin-bottom: 15px;
+  color: #004aad;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* === QUICK ACTIONS === */
+.quick-actions .actions-container {
+  display: flex;
+  justify-content: center;
+}
+
+.quick-actions nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+.quick-actions nav ul li {
+  flex: 1;
+  min-width: 140px;
+}
+
+.quick-actions nav ul li a {
+  display: block;
+  text-align: center;
+  padding: 12px 15px;
+  background: #004aad;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.quick-actions nav ul li a:hover {
+  background: #003580;
+  transform: translateY(-3px);
+}
+.quick-actions h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #004aad;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+/* === NOTIFICATIONS === */
+.notifications ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notifications li {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f9fafb;
+  border-left: 5px solid #004aad;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #333;
+  transition: background 0.2s ease;
+}
+
+.notifications li:hover {
+  background: #eef2ff;
+}
+
+/* === RECENT BENEFICIARIES === */
+.beneficiaries .beneficiary-list {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.beneficiaries .beneficiary {
+  background: #f3f4f6;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  border: 1px solid #e5e7eb;
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.beneficiaries .beneficiary:hover {
+  background: #e0e7ff;
+  transform: translateY(-2px);
+}
+
+/* === CARDS & LOANS === */
+.cards-loans .card-item,
+.cards-loans .loan-item {
+  padding: 15px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.cards-loans .card-item:hover,
+.cards-loans .loan-item:hover {
+  background: #eef2ff;
+}
+.history {
+  margin-top: 35px;
+}
+
+.history h2 {
+  margin-bottom: 15px;
+  color: #004aad;
+}
+
+.history table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.history th, .history td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.history th {
+  background: #004aad;
+  color: white;
+}
+
+.history tr:nth-child(even) {
+  background: #f8f8f8;
+}
+.form-logo {
+  display: block;
+  margin: 0 auto 20px auto;
+  width: 100px; /* adjust size as needed */
+  height: auto;
+}
+/* Social Proof */
+.social-proof {
+  padding: 40px 20px;
+  text-align: center;
+}
+.testimonials blockquote {
+  font-style: italic;
+  margin: 10px 0;
+}
+.trust-badges img {
+  width: 300px;
+  margin: 10px;
+}
+
+/* How It Works */
+.how-it-works {
+  background: #eef;
+  padding: 40px 20px;
+  text-align: center;
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.step {
+  background: white;
+  padding: 20px;
+  width: 200px;
+  border-radius: 10px;
+}
+.step span {
+  display: inline-block;
+  background: royalblue;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  line-height: 30px;
+}
+
+/* Secondary CTA */
+.cta-section {
+  padding: 40px 20px;
+  background: royalblue;
+  color: white;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: white;
+  padding: 20px;
+}
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.footer-content h4 {
+  margin-bottom: 5px;
+}
+.footer-content a {
+  color: gold;
+  text-decoration: none;
+}
+.footer-content a:hover {
+  text-decoration: underline;
+}
+/* Header styling for transfer page */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #003366; /* Royal Blue */
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 0 0 12px 12px;
+}
+
+.bank-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bank-brand img {
+  width: 40px;
+  height: auto;
+}
+
+.bank-brand h1 {
+  margin: 0;
+  font-size: 1.3em;
+  color: #ffd700; /* Gold */
+}
+
+.user-info {
+  text-align: center;
+  font-size: 0.95em;
+}
+
+.logout-box button {
+  background: #0055aa;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-box button:hover {
+  background: #0077dd;
+}
+
+/* Transfer section */
+.transfer {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.transfer h2 {
+  margin-bottom: 20px;
+  color: #003366;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+  font-size: 1.4em;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #003366;
+  box-shadow: 0 0 4px rgba(0, 51, 102, 0.3);
+  outline: none;
+}
+
+/* Submit button */
+.transfer button[type="submit"] {
+  background: #003366;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.transfer button[type="submit"]:hover {
+  background: #0055aa;
+}
+
+/* Transfer message */
+#transfer-message {
+  margin-top: 15px;
+  font-size: 0.95em;
+  font-weight: bold;
+  color: green;
+}
+/* Settings Section */
+.settings {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin: 40px auto;
+  color: #333;
+}
+
+.settings h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0055aa;
+}
+
+/* Form */
+.settings .form-group {
+  margin-bottom: 15px;
+}
+
+.settings label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.settings input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95em;
+  transition: border-color 0.3s;
+}
+
+.settings input:focus {
+  border-color: #0055aa;
+  box-shadow: 0 0 5px rgba(0,85,170,0.3);
+}
+
+/* Button */
+.settings button {
+  background: #0055aa;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.settings button:hover {
+  background: #0077dd;
+}
+
+/* Success / Error Message */
+#settings-message {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+.deposit {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.deposit h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.deposit .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.deposit label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.deposit input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.deposit button {
+  width: 100%;
+  padding: 12px;
+  background: #0077ff;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.deposit button:hover {
+  background: #005ecc;
+}
+.withdraw {
+  max-width: 450px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.withdraw h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.withdraw .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.withdraw label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.withdraw input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.withdraw button {
+  width: 100%;
+  padding: 12px;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.withdraw button:hover {
+  background: #005ecc;
+}

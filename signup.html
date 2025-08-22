@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-bg" style="background-image: url('images/bgimage.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+<div class="form-container">
+    <!-- Logo at top -->
+    <img src="images/logo.png" alt="Prosperity Hub Bank" class="form-logo">
+    <h2>Create Bank Account</h2>
+    <form onsubmit="return registerUser()">
+      <!-- fields-->
+      <input type="text" id="signup-name" placeholder="Full Name" required>
+      <input type="email" id="signup-email" placeholder="Email" required>
+      <input type="number" id="signup-number" placeholder="Number" required>
+      <input type="password" id="signup-password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p class="switch">Already have an account?<a href="login.html">Login</a></p>
+  </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Prosperity Hub Bank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-bg"style="background-image: url('images/bgimage.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"></body>
+  <div class="form-container">
+    <!-- Logo at top -->
+    <img src="images/logo.png" alt="Prosperity Hub Bank Logo" class="form-logo">
+    <h2>Login to Prosperity Hub Bank</h2>
+    <form id="login-form" onsubmit="return loginUser(event)">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" required>
+      </div>
+      <div id="error-message" class="error" style="color: red; display: none;"></div>
+      <button type="submit">Login</button>
+    </form>
+    <p class="switch">Don't have an account yet? <a href="signup.html">Sign Up</a></p>
+  </div>
+  <script>
+    function loginUser(event) {
+      event.preventDefault(); // Prevent form submission
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const errorMessage = document.getElementById("error-message");
+
+      // Basic email format validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        errorMessage.textContent = "Please enter a valid email address.";
+        errorMessage.style.display = "block";
+        return false;
+      }
+
+      // For demo purposes: Mock user validation
+      // In a real app, this would involve a server-side API call
+      const mockUsers = [
+        {
+          email: "user@example.com",
+          password: "password123", // Never store plain passwords in production!
+          name: "John Doe",
+          accountNumber: "1234567890",
+          balance: 20000,
+          income: 15000,
+          spent: 3000
+        }
+      ];
+
+      const user = mockUsers.find(u => u.email === email && u.password === password);
+
+      if (!user) {
+        errorMessage.textContent = "Invalid email or password.";
+        errorMessage.style.display = "block";
+        return false;
+      }
+
+      // Store user data in localStorage (for demo only; insecure for production)
+      localStorage.setItem("bankUser", JSON.stringify(user));
+      window.location.href = "dashboard.html"; // Redirect to dashboard
+      return true;
+    }
+  </script>
+</body>
+</html>

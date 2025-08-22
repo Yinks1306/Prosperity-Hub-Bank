@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | MyBank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-bg">
+  <div class="dashboard">
+    <header class="dashboard-header">
+      <!-- Left -->
+      <div class="bank-brand">
+        <img src="images/logo.png" alt="Bank Logo">
+        <h1>PHB</h1>
+      </div>
+      <!-- Center -->
+      <div class="user-info">
+        <p>Welcome, <span id="user-name"></span></p>
+        <p>Account No: <span id="account-number"></span></p>
+      </div>
+      <!-- Right -->
+      <nav>
+        <ul>
+          <li><a href="transfer.html">💸 Transfer</a></li>
+          <li><a href="settings.html">⚙️ Settings</a></li>
+          <li><a href="signup.html" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section class="summary">
+  <h2>Account Overview</h2>
+  <div class="card-container">
+    <div class="card">
+      <strong>Balance:</strong> <span id="summary-balance">$0.00</span>
+    </div>
+    <div class="card">
+      <strong>Income:</strong> <span id="summary-income">$0.00</span>
+    </div>
+    <div class="card">
+      <strong>Spent:</strong> <span id="summary-spent">$0.00</span>
+    </div>
+  </div>
+  </section>
+  <section class="quick-actions">
+  <h2>Quick Actions</h2>
+  <div class="actions-container">
+    <nav>
+      <ul>
+        <li><a href="transfer.html">💳 Transfer</a></li>
+        <li><a href="deposite.html">📥 Deposit</a></li>
+        <li><a href="withdraw.html">📤 Withdraw</a></li>
+        <li><a href="paybills.html">⚡ Pay Bills</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+<section class="notifications">
+  <h2>Notifications</h2>
+  <ul>
+    <li>✅ Salary credited: $15,000 (Aug 1)</li>
+    <li>⚠️ Low balance warning: Balance below $1,000 (Jul 28)</li>
+    <li>💡 Electricity bill paid: $900 (Jul 25)</li>
+  </ul>
+</section>
+<section class="beneficiaries">
+  <h2>Recent Beneficiaries</h2>
+  <div class="beneficiary-list">
+    <div class="beneficiary">David - 1234567890</div>
+    <div class="beneficiary">Sarah - 9876543210</div>
+    <div class="beneficiary">Michael - 5432109876</div>
+  </div>
+</section>
+<section class="cards-loans">
+  <h2>Cards & Loans</h2>
+  <div class="card-item">
+    <p><strong>Visa Debit Card:</strong> **** **** **** ****</p>
+    <p>Get your Card TODAY!!!</p>
+  </div>
+  <div class="loan-item">
+    <p><strong>Loan Balance:</strong> $00,00</p>
+    <p>Get a loan TODAY!!!</p>
+  </div>
+</section>
+    <section class="history">
+  <h2>Transaction History</h2>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="transaction-history">
+        <!-- Example transactions -->
+        <tr>
+          <td>Aug 5</td>
+          <td>Transfer to David</td>
+          <td class="negative">-$3,000.00</td>
+          <td class="status success">Successful</td>
+        </tr>
+        <tr>
+          <td>Aug 1</td>
+          <td>Salary</td>
+          <td class="positive">+$15,000.00</td>
+          <td class="status success">Successful</td>
+        </tr>
+        <tr>
+          <td>Jul 25</td>
+          <td>Electricity</td>
+          <td class="negative">-900.00</td>
+          <td class="status success">Successful</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("bankUser"));
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  console.log("User loaded:", user); // Debugging log
+
+  // Update dashboard fields safely
+  document.getElementById("user-name").textContent = user.name || "Guest";
+  document.getElementById("account-number").textContent = user.accountNumber || "N/A";
+  document.getElementById("balance").textContent = `$${(user.balance || 0).toLocaleString()}`;
+});
+
+  // Check if user is logged in
+  let user = JSON.parse(localStorage.getItem("bankUser"));
+  if (!user) {
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

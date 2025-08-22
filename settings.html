@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Settings | MyBank</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dashboard-bg">
+  <div class="dashboard">
+    <header class="dashboard-header">
+      <div class="bank-brand">
+        <img src="images/logo.png" alt="Bank Logo">
+        <h1>PHB</h1>
+      </div>
+      <div class="user-info">
+        <p>Welcome, <span id="user-name"></span></p>
+      </div>
+      <div class="logout-box">
+        <nav>
+          <ul>
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="transfer.html">💸 Transfer</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="settings">
+  <h2>Account Settings</h2>
+  <form id="settings-form">
+    <div class="form-group">
+      <label for="update-name">Full Name:</label>
+      <input type="text" id="update-name" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="update-email">Email:</label>
+      <input type="email" id="update-email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="update-password">New Password:</label>
+      <input type="password" id="update-password" name="password" placeholder="Leave blank to keep old password">
+    </div>
+
+    <!-- Notification toggle (correctly aligned) -->
+    <div class="form-group">
+      <label for="notifications-toggle">Enable Email Notifications: <input type="checkbox" id="notifications-toggle"></label>
+    </div>
+    <button type="submit">Save Changes</button>
+  </form>
+
+  <p id="settings-message"></p>
+</section>
+
+  <script>
+    // Load user
+    let user = JSON.parse(localStorage.getItem("bankUser"));
+    if (!user) {
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("user-name").textContent = user.name;
+      document.getElementById("update-name").value = user.name || "";
+      document.getElementById("update-email").value = user.email || "";
+      document.getElementById("notifications-toggle").checked = user.notifications || false;
+      document.getElementById("theme-select").value = user.theme || "light";
+      applyTheme(user.theme || "light");
+    }
+
+    // Update settings
+    document.getElementById("settings-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      
+      const updatedName = document.getElementById("update-name").value.trim();
+      const updatedEmail = document.getElementById("update-email").value.trim();
+      const updatedPassword = document.getElementById("update-password").value.trim();
+      const notificationsEnabled = document.getElementById("notifications-toggle").checked;
+      const selectedTheme = document.getElementById("theme-select").value;
+
+      if(updatedName && updatedEmail){
+        user.name = updatedName;
+        user.email = updatedEmail;
+        if(updatedPassword) user.password = updatedPassword; // demo only
+        user.notifications = notificationsEnabled;
+        user.theme = selectedTheme;
+
+        localStorage.setItem("bankUser", JSON.stringify(user));
+        document.getElementById("user-name").textContent = updatedName;
+
+        document.getElementById("settings-message").textContent = "✅ Settings updated successfully.";
+        document.getElementById("settings-message").style.color = "green";
+
+        applyTheme(selectedTheme);
+        document.getElementById("update-password").value = "";
+      } else {
+        document.getElementById("settings-message").textContent = "⚠ Please fill all required fields.";
+        document.getElementById("settings-message").style.color = "red";
+      }
+    });
+
+    // Apply theme
+    function applyTheme(theme){
+      if(theme === "dark"){
+        document.body.classList.add("dark-mode");
+      } else {
+        document.body.classList.remove("dark-mode");
+      }
+    }
+
+    function logout(){
+      localStorage.removeItem("bankUser");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

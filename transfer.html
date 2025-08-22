@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Transfer | MyBank</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dashboard-bg">
+  <div class="dashboard">
+    <header class="dashboard-header">
+      <div class="bank-brand">
+        <img src="images/logo.png" alt="Bank Logo">
+        <h1>PHB</h1>
+      </div>
+      <div class="user-info">
+        <p>Welcome, <span id="user-name"></span></p>
+      </div>
+      <div class="logout-box">
+         <nav>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="settings.html">⚙️ Settings</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </div>
+    </header>
+
+    <section class="transfer">
+      <h2>Make a Transfer</h2>
+      <form id="transfer-form">
+        <div class="form-group">
+          <label for="recipient">Recipient Account No:</label>
+          <input type="text" id="recipient" required>
+        </div>
+        <div class="form-group">
+          <label for="amount">Amount:</label>
+          <input type="number" id="amount" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <input type="text" id="description">
+        </div>
+        <button type="submit">Send Money</button>
+      </form>
+      <p id="transfer-message"></p>
+    </section>
+  </div>
+
+<script>
+  // Load user
+  let user = JSON.parse(localStorage.getItem("bankUser"));
+
+  // Redirect if not logged in
+  if (!user) {
+    window.location.href = "login.html";
+  } else {
+    document.getElementById("user-name").textContent = user.name;
+
+    // Apply saved theme
+    if (user.theme === "dark") {
+      document.body.classList.add("dark-mode");
+    } else {
+      document.body.classList.remove("dark-mode");
+    }
+  }
+
+  // Transfer form
+  document.getElementById("transfer-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const recipient = document.getElementById("recipient").value;
+    const amount = parseFloat(document.getElementById("amount").value);
+    const description = document.getElementById("description").value || "Transfer";
+
+    if (recipient && amount > 0) {
+      if (user.balance && user.balance >= amount) {
+        // Deduct balance
+        user.balance -= amount;
+
+        // Add transaction
+        const newTransaction = {
+          date: new Date().toLocaleDateString(),
+          description: `Transfer to ${recipient}${description ? " - " + description : ""}`,
+          amount: `-$${amount.toFixed(2)}`,
+          status: "Successful"
+        };
+
+        if (!user.transactions) user.transactions = [];
+        user.transactions.unshift(newTransaction);
+
+        // Save back to localStorage
+        localStorage.setItem("bankUser", JSON.stringify(user));
+
+        document.getElementById("transfer-message").style.color = "green";
+        document.getElementById("transfer-message").textContent =
+          `✅ Transfer of $${amount.toFixed(2)} to ${recipient} successful.`;
+
+        // Reset form
+        document.getElementById("transfer-form").reset();
+      } else {
+        document.getElementById("transfer-message").style.color = "red";
+        document.getElementById("transfer-message").textContent = "⚠️ Insufficient balance.";
+      }
+    } else {
+      document.getElementById("transfer-message").style.color = "red";
+      document.getElementById("transfer-message").textContent = "⚠️ Please enter valid details.";
+    }
+  });
+
+  // Logout
+  function logout() {
+    localStorage.removeItem("bankUser");
+    window.location.href = "login.html";
+  }
+</script>
+</body>
+</html>

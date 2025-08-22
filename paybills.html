@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Bills | Prosperity Hub Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 420px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .balance {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: royalblue;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 8px;
+      background: royalblue;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: navy;
+    }
+    #paybills-message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .logout-btn {
+      margin-top: 15px;
+      background: crimson;
+    }
+    .logout-btn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Pay Your Bills</h2>
+    <p class="balance">Available Balance: <span id="balance-display">$0.00</span></p>
+
+    <form id="paybills-form">
+      <label for="billType">Select Bill</label>
+      <select id="billType" required>
+        <option value="">-- Choose a Bill --</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Water">Water</option>
+        <option value="Internet">Internet</option>
+        <option value="Cable TV">Cable TV</option>
+      </select>
+
+      <label for="amount">Amount ($)</label>
+      <input type="number" id="amount" min="1" required>
+
+      <button type="submit">Pay Bill</button>
+    </form>
+
+    <p id="paybills-message"></p>
+
+  </div>
+
+  <script>
+    // Load user from localStorage
+    const storedUser = localStorage.getItem("bankUser");
+    let user = storedUser ? JSON.parse(storedUser) : null;
+
+    if (!user) {
+      // No user logged in → redirect
+      window.location.href = "login.html";
+    }
+
+    // Ensure user has a transactions array
+    if (!user.transactions) {
+      user.transactions = [];
+    }
+
+    const balanceDisplay = document.getElementById("balance-display");
+
+    // Function to update balance text
+    function updateBalance() {
+      balanceDisplay.textContent = `$${user.balance.toFixed(2)}`;
+    }
+
+    // Initialize balance on page load
+    updateBalance();
+
+    // Pay bills form logic
+    document.getElementById("paybills-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const billType = document.getElementById("billType").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+
+      const msg = document.getElementById("paybills-message");
+
+      if (billType && amount > 0) {
+        if (user.balance >= amount) {
+          user.balance -= amount;
+
+          // Record transaction
+          const transaction = {
+            type: "Bill Payment",
+            bill: billType,
+            amount: amount,
+            date: new Date().toLocaleString()
+          };
+          user.transactions.push(transaction);
+
+          // Save updated user
+          localStorage.setItem("bankUser", JSON.stringify(user));
+
+          msg.textContent = `✅ $${amount.toFixed(2)} paid for ${billType} successfully.`;
+          msg.style.color = "green";
+
+          updateBalance(); // refresh balance display
+          document.getElementById("paybills-form").reset();
+        } else {
+          msg.textContent = "⚠️ Insufficient balance.";
+          msg.style.color = "red";
+        }
+      } else {
+        msg.textContent = "⚠️ Please fill all required fields.";
+        msg.style.color = "red";
+      }
+    });
+
+  </script>
+</body>
+</html>
